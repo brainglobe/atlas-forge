@@ -1,0 +1,100 @@
+"""
+Clean WHS annotation after mapping it into SWC template space.
+
+Expected inputs (in the working directory):
+- template_sharpen_shapeupdate_orig-asr_aligned.nii.gz
+- WHS_SD_annotation_template_space.nii.gz
+
+Outputs:
+- WHS_SD_annotation_template_space_cleaned.nii.gz
+- clean_mask.nii.gz  (for inspection/debugging)
+"""
+
+import nibabel as nib
+import numpy as np
+from scipy.ndimage import (
+    binary_closing,
+    binary_fill_holes,
+    binary_opening,
+    label,
+)
+
+# ------------------------------------------------------------------
+# 1. LOAD TEMPLATE + ANNOTATION (NIfTI)
+# ------------------------------------------------------------------
+tmpl_img = nib.load("template_sharpen_shapeupdate_orig-asr_aligned.nii.gz")
+ann_img = nib.load("manually_corrected2_ants_multilabel_sigma2.nii.gz")
+
+tmpl = tmpl_img.get_fdata()
+ann = ann_img.get_fdata()
+
+affine = tmpl_img.affine  # keep affine for saving
+
+print("Loaded volumes:", tmpl.shape, ann.shape)
+
+# ------------------------------------------------------------------
+# 2. CREATE INITIAL MASK (adjust threshold if needed)
+# ------------------------------------------------------------------
+# Threshold tuned for this template; adjust if necessary.
+mask = tmpl > 0.40
+
+# ------------------------------------------------------------------
+# 3. MORPHOLOGICAL CLEANUP
+# ------------------------------------------------------------------
+mask = binary_closing(mask, iterations=2)
+mask = binary_opening(mask, iterations=2)
+mask = binary_fill_holes(mask)
+
+# ------------------------------------------------------------------
+# 4. KEEP ONLY LARGEST CONNECTED COMPONENT
+# ------------------------------------------------------------------
+labels, num = label(mask)
+print(f"Connected components found: {num}")
+
+if num == 0:
+    raise RuntimeError("No connected components found in mask.")
+
+sizes = [(labels == i).sum() for i in range(1, num + 1)]
+largest = int(np.argmax(sizes)) + 1
+clean_mask = labels == largest
+
+print(f"Keeping component {largest} (size = {sizes[largest - 1]})")
+
+# ------------------------------------------------------------------
+# 5. APPLY MASK TO THE BACK PART OF THE ANNOTATION ONLY
+# ------------------------------------------------------------------
+# Volume shape: (1030, 500, 660)
+# Apply the mask only to indices 685–1029 along axis 0.
+# Everything before index 685 remains unchanged.
+ann_clean = ann.copy()
+
+back_ann = ann_clean[685:, :, :]
+back_mask = clean_mask[685:, :, :]
+
+back_ann[~back_mask] = 0
+ann_clean[685:, :, :] = back_ann
+
+# ------------------------------------------------------------------
+# 6. REMOVE MANUALLY UNWANTED REGION IDS
+# ------------------------------------------------------------------
+to_remove = [41, 42, 45, 504, 119, 120, 121, 85, 162]
+
+for rid in to_remove:
+    ann_clean[ann_clean == rid] = 0
+
+print("Removed region IDs:", to_remove)
+
+# ------------------------------------------------------------------
+# 7. SAVE CLEANED ANNOTATION
+# ------------------------------------------------------------------
+clean_img = nib.Nifti1Image(
+    ann_clean.astype(np.int32),
+    affine,
+)
+nib.save(clean_img, "cleaned_back_half_mask_manually_corrected2_ants_multilabel_sigma2.nii.gz")
+
+print(
+    "Saved cleaned annotation -> "
+    "cleaned_back_half_mask_manually_corrected2_ants_multilabel_sigma2.nii.gz"
+)
+
