@@ -22,29 +22,30 @@ echo "Running antsRegistration..."
 echo "  Fixed : ${FIXED}"
 echo "  Moving: ${MOVING}"
 
+
 antsRegistration \
   --dimensionality 3 --float 1 --verbose 1 \
-  --output [W2T_,W2T_warped.nii.gz] \
+  --output "[W2T_,W2T_warped.nii.gz]" \
   --winsorize-image-intensities [0.01,0.99] \
   --use-histogram-matching 1 \
   --initial-moving-transform ["${FIXED}","${MOVING}",0] \
   \
   --transform Rigid[0.2] \
-  --metric MI["${FIXED}","${MOVING}",1,32,Regular,0.3] \
-  --convergence [400x200x100,1e-6,10] \
-  --shrink-factors 6x4x2 \
-  --smoothing-sigmas 3x2x1vox \
+  --metric MI["${FIXED}","${MOVING}",1,64,Regular,0.25] \
+  --convergence [1000x500x250x100,1e-7,10] \
+  --shrink-factors 8x4x2x1 \
+  --smoothing-sigmas 4x2x1x0vox \
   \
   --transform Affine[0.2] \
-  --metric MI["${FIXED}","${MOVING}",1,32,Regular,0.3] \
-  --convergence [400x200x100,1e-6,10] \
-  --shrink-factors 6x4x2 \
-  --smoothing-sigmas 3x2x1vox \
+  --metric MI["${FIXED}","${MOVING}",1,64,Regular,0.25] \
+  --convergence [1000x500x250x100,1e-7,10] \
+  --shrink-factors 8x4x2x1 \
+  --smoothing-sigmas 4x2x1x0vox \
   \
-  --transform SyN[0.1,2,0] \
-  --metric CC["${FIXED}","${MOVING}",1,4] \
-  --convergence [60x40x20,1e-6,10] \
-  --shrink-factors 6x4x2 \
-  --smoothing-sigmas 3x2x1vox
+  --transform SyN[0.1,3,0] \
+  --metric CC["${FIXED}","${MOVING}",2,4] \
+  --convergence [150x100x70x40,1e-7,10] \
+  --shrink-factors 8x4x2x1 \
+  --smoothing-sigmas 4x2x1x0vox
 
 echo "antsRegistration finished."
