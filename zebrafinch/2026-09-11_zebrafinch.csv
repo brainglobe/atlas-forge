@@ -1,0 +1,5 @@
+subject_id,resolution_0,resolution_1,resolution_2,origin,filepath,species,sex,channel
+ZF8809f,25,25,25,PSL,/media/ceph/margrie/sweiler/RawData/Tracing_Imaging/serial2p/Bird_brains/zebra_finch_atlas/female/ZF_8809f/downsampled_stacks/025_micron/ds_ZF_8809f_260727_113956_25_25_ch03_chan_3_green.tif,Zebra finch,F,green
+ZF8779f,25,25,25,PSL,/media/ceph/margrie/sweiler/RawData/Tracing_Imaging/serial2p/Bird_brains/zebra_finch_atlas/female/ZF_8779f/downsampled_stacks/025_micron/ds_ZF_8779f_260727_113956_25_25_ch03_chan_3_green.tif,Zebra finch,F,green
+ZF8070m,25,25,25,PSL,/media/ceph/margrie/sweiler/RawData/Tracing_Imaging/serial2p/Bird_brains/zebra_finch_atlas/male/ZF_8070m/downsampled_stacks/025_micron/ds_ZF_8070m_260731_102231_25_25_ch03_chan_3_green.tif,Zebra finch,M,green
+ZF8723m,25,25,25,PSL,/media/ceph/margrie/sweiler/RawData/Tracing_Imaging/serial2p/Bird_brains/zebra_finch_atlas/male/ZF_8723m/downsampled_stacks/025_micron/ds_ZF_8723m_260731_102231_25_25_ch03_chan_3_green.tif,Zebra finch,M,green
