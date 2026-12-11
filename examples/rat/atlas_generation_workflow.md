@@ -14,7 +14,7 @@ Scripts and data: `/ceph/_projects/rat_atlas/publication/paper/data/atlas_genera
 To publish:
 
 - [x] template generation script and wrapper
-- [ ] transforms (WHS SD space → SWC template space, manual annotation correction transforms)
+- [x] transforms (in [CCF translator](https://github.com/brainglobe/brainglobe-ccf-translator/commit/501c8f3))
 - [x] annotation cleaning script
 - [x] final template + annotations (already on GIN)
 - [x] packaging  script (already in brainglobe-atlasapi)
