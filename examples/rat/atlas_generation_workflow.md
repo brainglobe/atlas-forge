@@ -13,8 +13,8 @@ Scripts and data: `/ceph/_projects/rat_atlas/publication/paper/data/atlas_genera
 
 To publish:
 
-- template generation script and wrapper
-- transforms (WHS SD space → SWC template space, manual annotation correction transforms)
-- annotation cleaning script
-- final template + annotations (already on GIN)
-- packaging  script (already in brainglobe-atlasapi)
+- [x] template generation script and wrapper
+- [ ] transforms (WHS SD space → SWC template space, manual annotation correction transforms)
+- [x] annotation cleaning script
+- [x] final template + annotations (already on GIN)
+- [x] packaging  script (already in brainglobe-atlasapi)
