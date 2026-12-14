@@ -9,7 +9,7 @@
 #SBATCH -o std_slurm/slurm.%x.%N.%j.out # write STDOUT
 #SBATCH -e std_slurm/slurm.%x.%N.%j.err # write STDERR
 #SBATCH --mail-type=ALL
-#SBATCH --mail-user=<user@email.com>
+#SBATCH --mail-user=<name@email.com>
 
 # Load the required modules
 module load template-builder
@@ -20,8 +20,8 @@ export QBATCH_CHUNKSIZE=1
 export QBATCH_CORES=24
 export QBATCH_SYSTEM="slurm"
 export QBATCH_QUEUE="cpu"
-export QBATCH_MEM="128G"
-export QBATCH_OPTIONS="--mail-type=ALL --mail-user=<user@email.com> --mem 128G"
+export QBATCH_MEM="192G"
+export QBATCH_OPTIONS="--mail-type=ALL --mail-user=<name@email.com> --mem 192G"
 
 # Define atlas-forge directory, species and template names, and average type
 ATLAS_DIR="/ceph/neuroinformatics/neuroinformatics/atlas-forge"
@@ -51,7 +51,7 @@ cp $0 "${TEMPLATE_DIR}slurm_configuration_script_log.txt"
 chmod g+r "${TEMPLATE_DIR}slurm_configuration_script_log.txt"
 
 # Path to the bash script that builds the template
-BUILD_SCRIPT="${ATLAS_DIR}/build_template_with_slurm.sh"
+BUILD_SCRIPT="${ATLAS_DIR}/build_slurm.sh"
 
 if [ ! -f $BUILD_SCRIPT ]; then
   echo "Error: ${BUILD_SCRIPT} does not exist."
