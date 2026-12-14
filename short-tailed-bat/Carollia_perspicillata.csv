@@ -1,0 +1,12 @@
+subject_id,resolution_0,resolution_1,resolution_2,origin,filepath,species,sex,channel
+CP2m,25,25,25,PSL,/media/ceph/margrie/sweiler/RawData/Tracing_Imaging/serial2p/Bat_brains/CP2m/downsampled_stacks/025_micron/ds_CP2m_260415_121218_25_25_ch03_chan_3_green.tif,Seba's short-tailed bat,M,green
+CP3m,25,25,25,PSL,/media/ceph/margrie/sweiler/RawData/Tracing_Imaging/serial2p/Bat_brains/CP3m/downsampled_stacks/025_micron/ds_CP3m_260415_121218_25_25_ch03_chan_3_green.tif,Seba's short-tailed bat,M,green
+CP11m,25,25,25,PSL,/media/ceph/margrie/sweiler/RawData/Tracing_Imaging/serial2p/Bat_brains/CP11m/downsampled_stacks/025_micron/ds_CP11m_250922_115000_25_25_ch03_chan_3_green.tif,Seba's short-tailed bat,M,green
+CP1m,25,25,25,SRA,/media/ceph/margrie/sweiler/RawData/Tracing_Imaging/serial2p/Bat_brains/CP1m/downsampled_stacks/025_micron/ds_CP1m_260417_143146_25_25_ch03_chan_3_green.tif,Seba's short-tailed bat,M,green
+CP7m,25,25,25,SRA,/media/ceph/margrie/sweiler/RawData/Tracing_Imaging/serial2p/Bat_brains/CP7m/downsampled_stacks/025_micron/ds_CP7m_260417_143146_25_25_ch03_chan_3_green.tif,Seba's short-tailed bat,M,green
+CP8m,25,25,25,LIP,/media/ceph/margrie/sweiler/RawData/Tracing_Imaging/serial2p/Bat_brains/CP8m/downsampled_stacks/025_micron/ds_CP8m_260420_115815_25_25_ch03_chan_3_green.tif,Seba's short-tailed bat,M,green
+CP10m,25,25,25,RIA,/media/ceph/margrie/sweiler/RawData/Tracing_Imaging/serial2p/Bat_brains/CP10m/downsampled_stacks/025_micron/ds_CP10m_260420_133758_25_25_ch03_chan_3_green.tif,Seba's short-tailed bat,M,green
+CP6m,25,25,25,LIP,/media/ceph/margrie/sweiler/RawData/Tracing_Imaging/serial2p/Bat_brains/CP6m/downsampled_stacks/025_micron/ds_CP6m_260421_115251_25_25_ch03_chan_3_green.tif,Seba's short-tailed bat,M,green
+CP5m,25,25,25,SAL,/media/ceph/margrie/sweiler/RawData/Tracing_Imaging/serial2p/Bat_brains/CP5m/downsampled_stacks/025_micron/ds_CP5m_260422_133903_25_25_ch03_chan_3_green.tif,Seba's short-tailed bat,M,green
+CP9m,25,25,25,PSL,/media/ceph/margrie/sweiler/RawData/Tracing_Imaging/serial2p/Bat_brains/CP9m/downsampled_stacks/025_micron/ds_CP9m_260428_124236_25_25_ch03_chan_3_green.tif,Seba's short-tailed bat,M,green
+CP4m,25,25,25,PSL,/media/ceph/margrie/sweiler/RawData/Tracing_Imaging/serial2p/Bat_brains/CP4m/downsampled_stacks/025_micron/ds_CP4m_260430_142455_25_25_ch03_chan_3_green.tif,Seba's short-tailed bat,M,green
